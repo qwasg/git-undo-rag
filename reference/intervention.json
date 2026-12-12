@@ -1,0 +1,38 @@
+{
+  "unconfirmed joint": {
+    "literal": 58,
+    "paraphrase": 40,
+    "pair": 20,
+    "total": 118
+  },
+  "unconfirmed split": {
+    "literal": 58,
+    "paraphrase": 40,
+    "pair": 28,
+    "total": 126
+  },
+  "correct joint": {
+    "literal": 95,
+    "paraphrase": 57,
+    "pair": 40,
+    "total": 192
+  },
+  "correct split": {
+    "literal": 95,
+    "paraphrase": 57,
+    "pair": 47,
+    "total": 199
+  },
+  "wrong joint": {
+    "literal": 0,
+    "paraphrase": 0,
+    "pair": 0,
+    "total": 0
+  },
+  "wrong split": {
+    "literal": 0,
+    "paraphrase": 0,
+    "pair": 0,
+    "total": 0
+  }
+}

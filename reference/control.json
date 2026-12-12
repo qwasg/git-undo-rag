@@ -1,0 +1,34 @@
+{
+  "fixed 3": {
+    "touch": 147,
+    "half": 135,
+    "core": 78,
+    "full": 47,
+    "cost": 299.821,
+    "n": 240
+  },
+  "fixed 300 chars": {
+    "touch": 147,
+    "half": 135,
+    "core": 78,
+    "full": 47,
+    "cost": 299.821,
+    "n": 240
+  },
+  "event 3": {
+    "touch": 158,
+    "half": 158,
+    "core": 158,
+    "full": 158,
+    "cost": 247.733,
+    "n": 240
+  },
+  "event 300 chars": {
+    "touch": 160,
+    "half": 160,
+    "core": 160,
+    "full": 160,
+    "cost": 248.904,
+    "n": 240
+  }
+}

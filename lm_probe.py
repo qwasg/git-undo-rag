@@ -35,15 +35,18 @@ def reader(revision):
     labels="ABCD"
     ids=[tok.encode(c,add_special_tokens=False) for c in labels]
     assert all(len(i)==1 for i in ids)
+    choices=[]
     @torch.inference_mode()
     def predict(p):
         msg=[{"role":"user","content":p.to_string()}]
         x=tok.apply_chat_template(msg,add_generation_prompt=True,return_tensors="pt")
         scores=model(input_ids=x,use_cache=False,logits_to_keep=1).logits[0,-1,[i[0] for i in ids]]
+        # Same prompt and forward pass: also inspect a post hoc A-C-only decoder.
+        choices.append(labels[int(scores[:3].argmax())])
         return labels[int(scores.argmax())]
-    return prompt | RunnableLambda(predict) | StrOutputParser()
+    return prompt | RunnableLambda(predict) | StrOutputParser(),choices
 
-def run(chain):
+def run(chain,forced):
     ret=build()
     result=[]
     for q in sample():
@@ -61,6 +64,7 @@ def run(chain):
                                 for i in picks]}, {"ids":ids})
             row[variant]=pred
             row[variant+"_ids"]=list(picks)
+            row[variant+"_abc"]=list(choices["ABCD".index(forced[-1])])
         result.append(row)
         print("MODEL_ROW",json.dumps(row),flush=True)
     return result
@@ -76,17 +80,19 @@ def summarize(rows):
         out[mode]=dict(correct=sum(set(r[mode+"_ids"])==set(r["gold"]) for r in pos),
                        outside_rejected=sum(not r[mode+"_ids"] for r in neg),
                        abstain=sum(not r[mode+"_ids"] for r in pos))
+        out[mode]["abc_correct"]=sum(set(r[mode+"_abc"])==set(r["gold"]) for r in pos)
+    out["abc_changed"]=sum(set(r["rank_abc"])!=set(r["reverse_abc"]) for r in pos)
     return out
 
 if __name__=="__main__":
     import argparse
     from huggingface_hub import model_info
     ap=argparse.ArgumentParser()
-    ap.add_argument("--revision",default=None)
+    ap.add_argument("--revision",default="7ae557604adf67be50417f59c2c2f167def9a775")
     args=ap.parse_args()
     revision=args.revision or model_info(MODEL).sha
     print("MODEL_REVISION",revision,flush=True)
-    rows=run(reader(revision))
+    rows=run(*reader(revision))
     result=dict(model=MODEL,revision=revision,metrics=summarize(rows),rows=rows)
     print("MODEL_SUMMARY",json.dumps(result["metrics"]),flush=True)
     Path("runs").mkdir(exist_ok=True)

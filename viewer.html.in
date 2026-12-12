@@ -1,0 +1,55 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Git 撤销操作 · 实验记录与检索回放</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f5f1;color:#1c303a;font:16px/1.7 "Microsoft YaHei",system-ui,sans-serif}main{width:min(1020px,92%);margin:34px auto}header,nav,.heads,.topline{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}header{border-top:4px solid #116a61;padding-top:16px;color:#17675e;letter-spacing:.1em;font-size:13px}h1{font:700 clamp(26px,4vw,42px)/1.35 "Songti SC","SimSun",serif;margin:22px 0 12px}h2{font-size:21px;line-height:1.65;margin:8px 0 14px}h3{font-size:16px;margin:0 0 10px}p{margin:7px 0}small,label,footer{font-size:14px;color:#4d626a}button,select,input{font:inherit;color:inherit;background:white;border:1px solid #a7bbb6;border-radius:5px;padding:8px 11px;cursor:pointer}button:hover{border-color:#116a61}button.active{background:#145e56;color:white;border-color:#145e56}nav{justify-content:flex-start;border-bottom:1px solid #adbfba;padding:12px 0 15px;margin:10px 0 18px}label{display:grid;gap:6px;min-width:0}select{width:100%;max-width:100%;text-overflow:ellipsis}input{width:105px}strong,.good{color:#09665a}b.bad,.bad{color:#a44627}code{font:600 15px/1.45 Consolas,monospace;overflow-wrap:anywhere}section,article{background:white;border:1px solid #d6dfda;padding:20px;margin:15px 0;border-radius:6px}article{padding:14px 18px;margin:10px 0}section article{background:#f8f9f6}article p{font-size:15px;white-space:pre-wrap;overflow-wrap:anywhere}article em{font:14px Consolas;color:#586e75}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.inline{display:flex;flex-wrap:wrap;align-items:center;gap:8px}a{color:#12685f}footer{border-top:1px solid #a0b8b3;margin-top:22px;padding:15px 0}table{border-collapse:collapse;width:100%;margin:18px 0}th,td{padding:10px 5px;text-align:left;border-bottom:1px solid #dfebe6}td:not(:first-child){font-size:20px;font-family:Consolas,monospace}small span{padding:0 6px}summary{cursor:pointer}#qsel{font-size:15px}#answer{border-left:4px solid #116a61;padding-left:15px}#answer.bad{border-color:#a44627}button:focus-visible,select:focus-visible{outline:3px solid #eba96a} @media(max-width:720px){.grid{grid-template-columns:1fr}.heads{display:block}section{padding:14px}th,td{font-size:13px}td:not(:first-child){font-size:16px}body{font-size:15px}}
+</style>
+<main><header><b>GIT &nbsp;／&nbsp; RAG &nbsp;&nbsp; 实验附页</b><span>96 组实测 · 264 道题 · 8 种配置</span></header>
+<h1>同一句“撤销”，结果取决于什么？</h1>
+<p>在临时仓库中，文件从提交 A 改成 B，又有了后续版本 C 和 D。这里回放实验记录，所有操作都不会执行 Git 命令。</p>
+<nav><button id="lab" class="active">对照文件状态</button><button id="replay">回放检索与回答</button></nav>
+<div id="one">
+<label>选择初始状态<select id="st"></select></label>
+<div class="grid"><label>操作一<select id="op1"></select></label><label>操作二<select id="op2"></select></label></div>
+<section><div id="stateTable"></div><small>H 是提交指针，I 是暂存区文件，W 是磁盘文件。C 是已暂存的新内容，D 是工作区后续修改，横杠表示缺失，N 表示产生了新的反做提交。</small></section>
+<p><b>换一个例子</b></p><div class="inline"><button id="eg1">两层修改，撤销哪一层？</button><button id="eg2">何时拒绝回退？</button><button id="eg3">文件相同，历史也相同吗？</button></div>
+</div>
+<div id="two" hidden>
+<div class="inline"><button data-num="75">Q075 错选</button><button data-num="154">Q154 正例</button><button data-num="257">Q257 越界</button><button data-num="264">Q264 拒答</button></div>
+<label style="margin-top:12px">选择题目<select id="qsel"></select></label>
+<div class="grid"><label>检索配置<select id="config"></select></label><div class="inline"><button id="prev">上一题</button><button id="next">下一题</button></div></div>
+<section><small id="overall"></small><h2 id="question"></h2><div id="answer"></div><div id="trace"></div><details><summary>查看前 3 块原文及边界</summary><div id="raw"></div></details></section>
+<small>题库由固定规则构造。回放展示按排名读取的基线结果，不是在线模型的即时输出。证据编号由初态与操作编号组成。</small>
+</div>
+<footer>Git 2.55.0.windows.2 &nbsp; · &nbsp; <a href="https://github.com/qwasg/git-undo-rag">实验代码与复现说明</a> &nbsp; · &nbsp; 仅适用于本实验的单文件情境。</footer></main>
+<script type="application/json" id="data">%%DATA%%</script>
+<script>
+const $=s=>document.getElementById(s),d=JSON.parse($('data').textContent);
+function opts(id,xs){xs.forEach(([v,t])=>$(id).add(new Option(t,v)))}
+opts('st',Object.entries(d.states).map(([s,[t,v]])=>[s,s+' · '+v+'　'+t]));
+for(let id of ['op1','op2']) opts(id,Object.entries(d.ops).map(([o,[t]])=>[o,'git '+t]));
+function state(){
+ let s=$('st').value,items=['op1','op2'].map(i=>d.cases[s+$(i).value]),start=items[0].before;
+ let line=(label,v,status)=>'<tr><td>'+label+'</td>'+[...v].map((c,i)=>'<td class="'+(c!=start[i]?'good':'')+'">'+c+'</td>').join('')+'<td>'+status+'</td></tr>';
+ $('stateTable').innerHTML='<h2>'+d.states[s][0]+'</h2><table><thead><tr><th>记录</th><th>H</th><th>I</th><th>W</th><th>结果</th></tr></thead><tbody>'+line('初始状态',start,'')+items.map(r=>line(r.id,r.after,r.code?'<b class="bad">拒绝</b>':'<b class="good">成功</b>')).join('')+'</tbody></table>'+items.map(r=>'<article><em>'+r.id+'</em><p><code>'+r.command+'</code></p><p>HEAD 指向的文件内容为 '+r.head_blob+'，当前沿 HEAD 可追溯 '+r.commits+' 次提交。'+(r.code?'命令返回非零状态 '+r.code+'。':'')+'</p></article>').join('')
+}
+function example(s,a,b){$('st').value=s;$('op1').value=a;$('op2').value=b;state()}
+$('eg1').onclick=()=>example('S3','T02','T03');$('eg2').onclick=()=>example('S1','T09','T10');$('eg3').onclick=()=>example('S0','T09','T15');
+for(let i of ['st','op1','op2']) $(i).onchange=state;
+opts('qsel',d.questions.map((q,i)=>[String(i),q.qid+' · '+q.q]));
+opts('config',Object.keys(d.metrics).map(k=>[k,k+'　'+(k[0]=='E'?'事件分块':'固定窗口')+' / '+(k[1]=='S'?'相似度':'MMR')+' / '+(k[2]=='+'?'重排':'不重排')]));
+function review(){
+ let q=d.questions[+$('qsel').value],key=$('config').value,m=d.metrics[key],[blocks,ids,cited]=d.traces[key][q.qid];
+ let match=cited.length===q.gold.length&&cited.every(i=>q.gold.includes(i));
+ $('overall').textContent=key+'　240 道库内题中，找全 '+m.full+' 题，严格答对 '+m.exact+' 题。24 道越界题中，拒答 '+m.rejected+' 题。';
+ $('question').textContent=q.qid+'　'+q.q;
+ $('answer').className=match?'good':'bad';
+ $('answer').innerHTML='<b>'+(match?'与标注一致':'与标注不符')+'</b><p>应选　'+(q.gold.join('、')||'拒答')+'　｜　实选　'+(cited.join('、')||'拒答')+'</p>';
+ $('trace').innerHTML='<h3 style="margin-top:16px">合并片段后可以引用的完整记录</h3>'+(ids.map(i=>{let r=d.cases[i];return '<article><div class="topline"><em>'+i+'</em><small>'+(cited.includes(i)?'已引用　':'')+(q.gold.includes(i)?'<strong>所需证据</strong>':'其他记录')+'</small></div><p>'+d.states[r.state][0]+'</p><code>'+r.command+'</code><p>'+r.before+' → '+r.after+'　'+(r.code?'执行失败':'执行成功')+'</p></article>'}).join('')||'<p>没有拼出完整记录。</p>');
+ $('raw').innerHTML=blocks.map(b=>'<article><em>块 '+b+'</em><p>'+d.blocks[key[0]][+b]+'</p></article>').join('')
+}
+function pick(i){$('qsel').value=String((i+264)%264);review()}
+document.querySelectorAll('button[data-num]').forEach(b=>b.onclick=()=>pick(+b.dataset.num-1));
+$('prev').onclick=()=>pick(+$('qsel').value-1);$('next').onclick=()=>pick(+$('qsel').value+1);$('config').onchange=review;$('qsel').onchange=review;
+function show(a){$('one').hidden=!a;$('two').hidden=a;$('lab').classList.toggle('active',a);$('replay').classList.toggle('active',!a)}
+$('lab').onclick=()=>show(true);$('replay').onclick=()=>show(false);$('config').value='ES+';pick(74);$('eg1').click()
+</script></html>
+
