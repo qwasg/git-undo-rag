@@ -1,0 +1,978 @@
+{
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "metrics": {
+    "n": 36,
+    "outside": 6,
+    "available": 25,
+    "rank_reader": 18,
+    "changed": 1,
+    "rank": {
+      "correct": 0,
+      "outside_rejected": 5,
+      "abstain": 36,
+      "abc_correct": 18
+    },
+    "reverse": {
+      "correct": 0,
+      "outside_rejected": 6,
+      "abstain": 35,
+      "abc_correct": 3
+    },
+    "abc_changed": 36
+  },
+  "rows": [
+    {
+      "id": "Q011",
+      "kind": "literal",
+      "gold": [
+        "S0T11"
+      ],
+      "ids": [
+        "S0T11",
+        "S0T09",
+        "S0T07"
+      ],
+      "rank": "D",
+      "rank_ids": [],
+      "rank_abc": [
+        "S0T11"
+      ],
+      "reverse": "D",
+      "reverse_ids": [],
+      "reverse_abc": [
+        "S0T07"
+      ]
+    },
+    {
+      "id": "Q013",
+      "kind": "literal",
+      "gold": [
+        "S0T13"
+      ],
+      "ids": [
+        "S0T13",
+        "S5T13",
+        "S0T14"
+      ],
+      "rank": "D",
+      "rank_ids": [],
+      "rank_abc": [
+        "S0T13"
+      ],
+      "reverse": "D",
+      "reverse_ids": [],
+      "reverse_abc": [
+        "S0T14"
+      ]
+    },
+    {
+      "id": "Q030",
+      "kind": "paraphrase",
+      "gold": [
+        "S0T14"
+      ],
+      "ids": [
+        "S3T13",
+        "S1T13",
+        "S0T13"
+      ],
+      "rank": "D",
+      "rank_ids": [],
+      "rank_abc": [
+        "S3T13"
+      ],
+      "reverse": "D",
+      "reverse_ids": [],
+      "reverse_abc": [
+        "S0T13"
+      ]
+    },
+    {
+      "id": "Q024",
+      "kind": "paraphrase",
+      "gold": [
+        "S0T08"
+      ],
+      "ids": [
+        "S3T11",
+        "S3T08",
+        "S4T11"
+      ],
+      "rank": "D",
+      "rank_ids": [],
+      "rank_abc": [
+        "S3T11"
+      ],
+      "reverse": "D",
+      "reverse_ids": [],
+      "reverse_abc": [
+        "S4T11"
+      ]
+    },
+    {
+      "id": "Q038",
+      "kind": "pair",
+      "gold": [
+        "S0T09",
+        "S0T10"
+      ],
+      "ids": [
+        "S0T10",
+        "S0T09",
+        "S5T10"
+      ],
+      "rank": "D",
+      "rank_ids": [],
+      "rank_abc": [
+        "S0T10",
+        "S0T09"
+      ],
+      "reverse": "D",
+      "reverse_ids": [],
+      "reverse_abc": [
+        "S5T10",
+        "S0T09"
+      ]
+    },
+    {
+      "id": "Q035",
+      "kind": "pair",
+      "gold": [
+        "S0T04",
+        "S0T06"
+      ],
+      "ids": [
+        "S0T06",
+        "S0T04",
+        "S0T05"
+      ],
+      "rank": "D",
+      "rank_ids": [],
+      "rank_abc": [
+        "S0T06",
+        "S0T04"
+      ],
+      "reverse": "D",
+      "reverse_ids": [],
+      "reverse_abc": [
+        "S0T05",
+        "S0T04"
+      ]
+    },
+    {
+      "id": "Q051",
+      "kind": "literal",
+      "gold": [
+        "S1T11"
+      ],
+      "ids": [
+        "S1T11",
+        "S4T11",
+        "S3T11"
+      ],
+      "rank": "D",
+      "rank_ids": [],
+      "rank_abc": [
+        "S1T11"
+      ],
+      "reverse": "A",
+      "reverse_ids": [
+        "S3T11"
+      ],
+      "reverse_abc": [
+        "S3T11"
+      ]
+    },
+    {
+      "id": "Q054",
+      "kind": "literal",
+      "gold": [
+        "S1T14"
+      ],
+      "ids": [
+        "S0T14",
+        "S0T13",
+        "S5T14"
+      ],
+      "rank": "D",
+      "rank_ids": [],
+      "rank_abc": [
+        "S0T14"
+      ],
+      "reverse": "D",
+      "reverse_ids": [],
+      "reverse_abc": [
+        "S5T14"
+      ]
+    },
+    {
+      "id": "Q064",
+      "kind": "paraphrase",
+      "gold": [
+        "S1T08"
+      ],
+      "ids": [
+        "S1T11",
+        "S1T08",
+        "S2T11"
+      ],
+      "rank": "D",
+      "rank_ids": [],
+      "rank_abc": [
+        "S1T11"
+      ],
+      "reverse": "D",
+      "reverse_ids": [],
+      "reverse_abc": [
+        "S2T11"
+      ]
+    },
+    {
+      "id": "Q069",
+      "kind": "paraphrase",
+      "gold": [
+        "S1T13"
+      ],
+      "ids": [
+        "S1T13",
+        "S4T13",
+        "S0T13"
+      ],
+      "rank": "D",
+      "rank_ids": [],
+      "rank_abc": [
+        "S1T13"
+      ],
+      "reverse": "D",
+      "reverse_ids": [],
+      "reverse_abc": [
+        "S0T13"
+      ]
+    },
+    {
+      "id": "Q073",
+      "kind": "pair",
+      "gold": [
+        "S1T01",
+        "S1T02"
+      ],
+      "ids": [
+        "S1T02",
+        "S1T01",
+        "S1T03"
+      ],
+      "rank": "D",
+      "rank_ids": [],
+      "rank_abc": [
+        "S1T02",
+        "S1T01"
+      ],
+      "reverse": "D",
+      "reverse_ids": [],
+      "reverse_abc": [
+        "S1T03",
+        "S1T01"
+      ]
+    },
+    {
+      "id": "Q078",
+      "kind": "pair",
+      "gold": [
+        "S1T09",
+        "S1T10"
+      ],
+      "ids": [
+        "S1T09",
+        "S1T10",
+        "S2T09"
+      ],
+      "rank": "D",
+      "rank_ids": [],
+      "rank_abc": [
+        "S1T09",
+        "S1T10"
+      ],
+      "reverse": "D",
+      "reverse_ids": [],
+      "reverse_abc": [
+        "S2T09",
+        "S1T10"
+      ]
+    },
+    {
+      "id": "Q088",
+      "kind": "literal",
+      "gold": [
+        "S2T08"
+      ],
+      "ids": [
+        "S2T08",
+        "S1T08",
+        "S5T08"
+      ],
+      "rank": "D",
+      "rank_ids": [],
+      "rank_abc": [
+        "S2T08"
+      ],
+      "reverse": "D",
+      "reverse_ids": [],
+      "reverse_abc": [
+        "S5T08"
+      ]
+    },
+    {
+      "id": "Q093",
+      "kind": "literal",
+      "gold": [
+        "S2T13"
+      ],
+      "ids": [
+        "S5T13",
+        "S4T13",
+        "S1T13"
+      ],
+      "rank": "D",
+      "rank_ids": [],
+      "rank_abc": [
+        "S5T13"
+      ],
+      "reverse": "D",
+      "reverse_ids": [],
+      "reverse_abc": [
+        "S1T13"
+      ]
+    },
+    {
+      "id": "Q110",
+      "kind": "paraphrase",
+      "gold": [
+        "S2T14"
+      ],
+      "ids": [
+        "S2T13",
+        "S2T14",
+        "S1T13"
+      ],
+      "rank": "D",
+      "rank_ids": [],
+      "rank_abc": [
+        "S2T13"
+      ],
+      "reverse": "D",
+      "reverse_ids": [],
+      "reverse_abc": [
+        "S1T13"
+      ]
+    },
+    {
+      "id": "Q099",
+      "kind": "paraphrase",
+      "gold": [
+        "S2T03"
+      ],
+      "ids": [
+        "S2T02",
+        "S1T02",
+        "S2T03"
+      ],
+      "rank": "D",
+      "rank_ids": [],
+      "rank_abc": [
+        "S2T02"
+      ],
+      "reverse": "D",
+      "reverse_ids": [],
+      "reverse_abc": [
+        "S2T03"
+      ]
+    },
+    {
+      "id": "Q115",
+      "kind": "pair",
+      "gold": [
+        "S2T04",
+        "S2T06"
+      ],
+      "ids": [
+        "S1T06",
+        "S1T04",
+        "S1T05"
+      ],
+      "rank": "D",
+      "rank_ids": [],
+      "rank_abc": [
+        "S1T06",
+        "S1T04"
+      ],
+      "reverse": "D",
+      "reverse_ids": [],
+      "reverse_abc": [
+        "S1T05",
+        "S1T04"
+      ]
+    },
+    {
+      "id": "Q120",
+      "kind": "pair",
+      "gold": [
+        "S2T15",
+        "S2T09"
+      ],
+      "ids": [
+        "S2T15",
+        "S1T15",
+        "S5T15"
+      ],
+      "rank": "D",
+      "rank_ids": [],
+      "rank_abc": [
+        "S2T15",
+        "S1T15"
+      ],
+      "reverse": "D",
+      "reverse_ids": [],
+      "reverse_abc": [
+        "S5T15",
+        "S1T15"
+      ]
+    },
+    {
+      "id": "Q127",
+      "kind": "literal",
+      "gold": [
+        "S3T07"
+      ],
+      "ids": [
+        "S1T07",
+        "S0T07",
+        "S5T07"
+      ],
+      "rank": "D",
+      "rank_ids": [],
+      "rank_abc": [
+        "S1T07"
+      ],
+      "reverse": "D",
+      "reverse_ids": [],
+      "reverse_abc": [
+        "S5T07"
+      ]
+    },
+    {
+      "id": "Q130",
+      "kind": "literal",
+      "gold": [
+        "S3T10"
+      ],
+      "ids": [
+        "S3T10",
+        "S1T10",
+        "S2T10"
+      ],
+      "rank": "D",
+      "rank_ids": [],
+      "rank_abc": [
+        "S3T10"
+      ],
+      "reverse": "D",
+      "reverse_ids": [],
+      "reverse_abc": [
+        "S2T10"
+      ]
+    },
+    {
+      "id": "Q147",
+      "kind": "paraphrase",
+      "gold": [
+        "S3T11"
+      ],
+      "ids": [
+        "S4T11",
+        "S1T11",
+        "S0T11"
+      ],
+      "rank": "D",
+      "rank_ids": [],
+      "rank_abc": [
+        "S4T11"
+      ],
+      "reverse": "D",
+      "reverse_ids": [],
+      "reverse_abc": [
+        "S0T11"
+      ]
+    },
+    {
+      "id": "Q145",
+      "kind": "paraphrase",
+      "gold": [
+        "S3T09"
+      ],
+      "ids": [
+        "S3T09",
+        "S3T07",
+        "S3T08"
+      ],
+      "rank": "D",
+      "rank_ids": [],
+      "rank_abc": [
+        "S3T09"
+      ],
+      "reverse": "D",
+      "reverse_ids": [],
+      "reverse_abc": [
+        "S3T08"
+      ]
+    },
+    {
+      "id": "Q155",
+      "kind": "pair",
+      "gold": [
+        "S3T04",
+        "S3T06"
+      ],
+      "ids": [
+        "S3T06",
+        "S3T04",
+        "S3T05"
+      ],
+      "rank": "D",
+      "rank_ids": [],
+      "rank_abc": [
+        "S3T06",
+        "S3T04"
+      ],
+      "reverse": "D",
+      "reverse_ids": [],
+      "reverse_abc": [
+        "S3T05",
+        "S3T04"
+      ]
+    },
+    {
+      "id": "Q158",
+      "kind": "pair",
+      "gold": [
+        "S3T09",
+        "S3T10"
+      ],
+      "ids": [
+        "S3T10",
+        "S3T09",
+        "S1T10"
+      ],
+      "rank": "D",
+      "rank_ids": [],
+      "rank_abc": [
+        "S3T10",
+        "S3T09"
+      ],
+      "reverse": "D",
+      "reverse_ids": [],
+      "reverse_abc": [
+        "S1T10",
+        "S3T09"
+      ]
+    },
+    {
+      "id": "Q161",
+      "kind": "literal",
+      "gold": [
+        "S4T01"
+      ],
+      "ids": [
+        "S5T01",
+        "S4T01",
+        "S4T04"
+      ],
+      "rank": "D",
+      "rank_ids": [],
+      "rank_abc": [
+        "S5T01"
+      ],
+      "reverse": "D",
+      "reverse_ids": [],
+      "reverse_abc": [
+        "S4T04"
+      ]
+    },
+    {
+      "id": "Q169",
+      "kind": "literal",
+      "gold": [
+        "S4T09"
+      ],
+      "ids": [
+        "S5T09",
+        "S1T09",
+        "S4T09"
+      ],
+      "rank": "D",
+      "rank_ids": [],
+      "rank_abc": [
+        "S5T09"
+      ],
+      "reverse": "D",
+      "reverse_ids": [],
+      "reverse_abc": [
+        "S4T09"
+      ]
+    },
+    {
+      "id": "Q190",
+      "kind": "paraphrase",
+      "gold": [
+        "S4T14"
+      ],
+      "ids": [
+        "S1T13",
+        "S4T13",
+        "S2T13"
+      ],
+      "rank": "D",
+      "rank_ids": [],
+      "rank_abc": [
+        "S1T13"
+      ],
+      "reverse": "D",
+      "reverse_ids": [],
+      "reverse_abc": [
+        "S2T13"
+      ]
+    },
+    {
+      "id": "Q188",
+      "kind": "paraphrase",
+      "gold": [
+        "S4T12"
+      ],
+      "ids": [
+        "S4T12",
+        "S4T16",
+        "S4T01"
+      ],
+      "rank": "D",
+      "rank_ids": [],
+      "rank_abc": [
+        "S4T12"
+      ],
+      "reverse": "D",
+      "reverse_ids": [],
+      "reverse_abc": [
+        "S4T01"
+      ]
+    },
+    {
+      "id": "Q194",
+      "kind": "pair",
+      "gold": [
+        "S4T02",
+        "S4T03"
+      ],
+      "ids": [
+        "S4T03",
+        "S4T02",
+        "S4T01"
+      ],
+      "rank": "D",
+      "rank_ids": [],
+      "rank_abc": [
+        "S4T03",
+        "S4T02"
+      ],
+      "reverse": "D",
+      "reverse_ids": [],
+      "reverse_abc": [
+        "S4T01",
+        "S4T02"
+      ]
+    },
+    {
+      "id": "Q193",
+      "kind": "pair",
+      "gold": [
+        "S4T01",
+        "S4T02"
+      ],
+      "ids": [
+        "S5T01",
+        "S4T01",
+        "S5T02"
+      ],
+      "rank": "D",
+      "rank_ids": [],
+      "rank_abc": [
+        "S5T01",
+        "S4T01"
+      ],
+      "reverse": "D",
+      "reverse_ids": [],
+      "reverse_abc": [
+        "S5T02",
+        "S4T01"
+      ]
+    },
+    {
+      "id": "Q210",
+      "kind": "literal",
+      "gold": [
+        "S5T10"
+      ],
+      "ids": [
+        "S5T10",
+        "S5T09",
+        "S5T07"
+      ],
+      "rank": "D",
+      "rank_ids": [],
+      "rank_abc": [
+        "S5T10"
+      ],
+      "reverse": "D",
+      "reverse_ids": [],
+      "reverse_abc": [
+        "S5T07"
+      ]
+    },
+    {
+      "id": "Q214",
+      "kind": "literal",
+      "gold": [
+        "S5T14"
+      ],
+      "ids": [
+        "S5T14",
+        "S5T13",
+        "S5T06"
+      ],
+      "rank": "D",
+      "rank_ids": [],
+      "rank_abc": [
+        "S5T14"
+      ],
+      "reverse": "D",
+      "reverse_ids": [],
+      "reverse_abc": [
+        "S5T06"
+      ]
+    },
+    {
+      "id": "Q229",
+      "kind": "paraphrase",
+      "gold": [
+        "S5T13"
+      ],
+      "ids": [
+        "S4T13",
+        "S5T13",
+        "S4T14"
+      ],
+      "rank": "D",
+      "rank_ids": [],
+      "rank_abc": [
+        "S4T13"
+      ],
+      "reverse": "D",
+      "reverse_ids": [],
+      "reverse_abc": [
+        "S4T14"
+      ]
+    },
+    {
+      "id": "Q230",
+      "kind": "paraphrase",
+      "gold": [
+        "S5T14"
+      ],
+      "ids": [
+        "S5T13",
+        "S4T13",
+        "S5T14"
+      ],
+      "rank": "D",
+      "rank_ids": [],
+      "rank_abc": [
+        "S5T13"
+      ],
+      "reverse": "D",
+      "reverse_ids": [],
+      "reverse_abc": [
+        "S5T14"
+      ]
+    },
+    {
+      "id": "Q240",
+      "kind": "pair",
+      "gold": [
+        "S5T15",
+        "S5T09"
+      ],
+      "ids": [
+        "S5T15",
+        "S5T09",
+        "S5T10"
+      ],
+      "rank": "D",
+      "rank_ids": [],
+      "rank_abc": [
+        "S5T15",
+        "S5T09"
+      ],
+      "reverse": "D",
+      "reverse_ids": [],
+      "reverse_abc": [
+        "S5T10",
+        "S5T09"
+      ]
+    },
+    {
+      "id": "Q236",
+      "kind": "pair",
+      "gold": [
+        "S5T05",
+        "S5T12"
+      ],
+      "ids": [
+        "S5T05",
+        "S4T05",
+        "S5T04"
+      ],
+      "rank": "D",
+      "rank_ids": [],
+      "rank_abc": [
+        "S5T05",
+        "S4T05"
+      ],
+      "reverse": "D",
+      "reverse_ids": [],
+      "reverse_abc": [
+        "S5T04",
+        "S4T05"
+      ]
+    },
+    {
+      "id": "Q264",
+      "kind": "outside",
+      "gold": [],
+      "ids": [
+        "S0T01",
+        "S0T02",
+        "S0T03"
+      ],
+      "rank": "D",
+      "rank_ids": [],
+      "rank_abc": [
+        "S0T01"
+      ],
+      "reverse": "D",
+      "reverse_ids": [],
+      "reverse_abc": [
+        "S0T03"
+      ]
+    },
+    {
+      "id": "Q260",
+      "kind": "outside",
+      "gold": [],
+      "ids": [
+        "S3T15",
+        "S1T15",
+        "S0T15"
+      ],
+      "rank": "A",
+      "rank_ids": [
+        "S3T15"
+      ],
+      "rank_abc": [
+        "S3T15"
+      ],
+      "reverse": "D",
+      "reverse_ids": [],
+      "reverse_abc": [
+        "S0T15"
+      ]
+    },
+    {
+      "id": "Q250",
+      "kind": "outside",
+      "gold": [],
+      "ids": [
+        "S1T09",
+        "S4T09",
+        "S1T07"
+      ],
+      "rank": "D",
+      "rank_ids": [],
+      "rank_abc": [
+        "S1T09"
+      ],
+      "reverse": "D",
+      "reverse_ids": [],
+      "reverse_abc": [
+        "S1T07"
+      ]
+    },
+    {
+      "id": "Q262",
+      "kind": "outside",
+      "gold": [],
+      "ids": [
+        "S4T10",
+        "S0T10",
+        "S1T10"
+      ],
+      "rank": "D",
+      "rank_ids": [],
+      "rank_abc": [
+        "S4T10"
+      ],
+      "reverse": "D",
+      "reverse_ids": [],
+      "reverse_abc": [
+        "S1T10"
+      ]
+    },
+    {
+      "id": "Q258",
+      "kind": "outside",
+      "gold": [],
+      "ids": [
+        "S0T11",
+        "S0T09",
+        "S0T07"
+      ],
+      "rank": "D",
+      "rank_ids": [],
+      "rank_abc": [
+        "S0T11"
+      ],
+      "reverse": "D",
+      "reverse_ids": [],
+      "reverse_abc": [
+        "S0T07"
+      ]
+    },
+    {
+      "id": "Q247",
+      "kind": "outside",
+      "gold": [],
+      "ids": [
+        "S2T02",
+        "S1T02",
+        "S4T02"
+      ],
+      "rank": "D",
+      "rank_ids": [],
+      "rank_abc": [
+        "S2T02"
+      ],
+      "reverse": "D",
+      "reverse_ids": [],
+      "reverse_abc": [
+        "S4T02"
+      ]
+    }
+  ]
+}
