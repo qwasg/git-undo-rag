@@ -32,7 +32,9 @@ class TfIdf(Embeddings):
         self.encoder=Encoder(texts)
     def embed_query(self,text):
         v=self.encoder.encode(text)
-        return [v.get(t,0.) for t in self.encoder.idf]
+        # Give an entirely unknown question its own orthogonal axis. This
+        # preserves zero dot products without dividing by a zero vector.
+        return [v.get(t,0.) for t in self.encoder.idf]+[0. if v else 1.]
     def embed_documents(self,texts):
         return [self.embed_query(x) for x in texts]
 
